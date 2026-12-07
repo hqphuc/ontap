@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Tin học 4 – Học kì I (2026–2027)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js cho hiệu ứng âm thanh nhẹ nhàng -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Font Inter hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* Tùy chỉnh thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .question-card {
+      scroll-margin-top: 24px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Nội dung chính -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+    <!-- Banner kết quả sau khi nộp bài -->
+    <section id="submittedBanner" class="hidden mb-6 bg-white rounded-3xl border-2 border-emerald-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold mb-1">HOÀN THÀNH BÀI ÔN TẬP</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">Kết quả chấm bài của em</h2>
+        </div>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="px-4 py-2.5 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 font-extrabold text-sm shadow-sm transition self-start sm:self-auto"
+        >
+          Làm lại lượt mới
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 flex-1">
+          <p id="submittedBannerTitle" class="text-base sm:text-lg font-extrabold text-slate-900"></p>
+          <p id="submittedBannerDetail" class="text-sm text-slate-600 leading-relaxed"></p>
+          <p class="text-xs font-semibold text-emerald-700 pt-1">
+            * Lưu ý: Đáp án đúng hiển thị <span class="text-emerald-700 font-bold">màu xanh lá</span>, đáp án sai hiển thị <span class="text-red-600 font-bold">màu đỏ</span> kèm đáp án đúng bên dưới để em kiểm tra.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center min-w-[92px]">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Đúng</div>
+            <div id="scoreCorrect" class="text-2xl font-extrabold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-red-50 border border-red-200 text-center min-w-[92px]">
+            <div class="text-xs font-bold text-red-700 uppercase">Chưa đúng</div>
+            <div id="scoreWrong" class="text-2xl font-extrabold text-red-700 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bố cục 2 cột trên Desktop: Danh sách câu hỏi + Phiếu theo dõi câu hỏi -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Cột chính: 20 câu hỏi liền mạch -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+        <!-- Thẻ giới thiệu ngắn gọn -->
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl p-5 sm:p-6 text-white shadow-md shadow-blue-600/15">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                <span>📘</span>
+                <span>NỘI DUNG ÔN TẬP MÔN TIN HỌC – LỚP 4</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">PHẦN 1: LÝ THUYẾT (Câu 1 – Câu 20)</h2>
+              <p class="text-sm text-blue-100 leading-relaxed">
+                Em hãy hoàn thành tất cả các câu hỏi bên dưới rồi bấm <strong>Nộp bài</strong> ở cuối trang để xem kết quả đúng/sai.
+              </p>
+            </div>
+            <!-- Tiến độ nhanh trên Mobile -->
+            <div class="lg:hidden bg-white/15 rounded-2xl px-4 py-3 text-center shrink-0">
+              <div class="text-xs text-blue-100 font-semibold">Đã làm</div>
+              <div id="mobileProgressCount" class="text-lg font-extrabold text-white">0 / 20</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh nhảy nhanh câu hỏi cho Mobile/Tablet -->
+        <div class="lg:hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Chuyển nhanh câu hỏi</span>
+            <span id="mobileNavHint" class="text-xs font-semibold text-blue-600">0/20 đã làm</span>
+          </div>
+          <div id="mobileQuestionNav" class="grid grid-cols-10 gap-1.5"></div>
+        </div>
+
+        <!-- Danh sách 20 câu hỏi -->
+        <div id="allQuestionsContainer" class="space-y-5"></div>
+
+        <!-- Khu vực nút Nộp bài cuối trang -->
+        <div id="submitSection" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 id="submitTitle" class="text-lg font-extrabold text-slate-900">Hoàn thành bài ôn tập?</h3>
+            <p id="submitHint" class="text-sm text-slate-600 max-w-md mx-auto">
+              Hãy kiểm tra lại các câu trả lời trước khi nộp bài nhé!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              id="submitBtn"
+              type="button"
+              onclick="handleSubmitClick()"
+              class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.98] text-white font-extrabold text-base shadow-lg shadow-blue-600/25 transition"
+            >
+              Nộp bài
+            </button>
+            <button
+              id="retryBottomBtn"
+              type="button"
+              onclick="openResetModal()"
+              class="hidden px-8 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-900 font-extrabold text-base shadow-md transition"
+            >
+              Làm lại (Xáo trộn đáp án)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải (Desktop): Phiếu câu hỏi Sticky -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-6 space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-extrabold text-slate-800">Tiến độ làm bài</span>
+              <span id="sidebarProgressText" class="text-sm font-extrabold text-blue-600">0 / 20</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Danh sách 20 câu hỏi</div>
+            <div id="desktopQuestionNav" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Chú thích màu sắc -->
+          <div class="border-t border-slate-100 pt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500 font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>Chưa làm</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span>Đã làm</span>
+            <span id="legendGraded" class="hidden items-center gap-3 w-full pt-1">
+              <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Đúng</span>
+              <span class="flex items-center gap-1.5 text-red-600"><span class="w-3 h-3 rounded bg-red-500 inline-block"></span>Sai</span>
+            </span>
+          </div>
+
+          <!-- Nút nộp bài nhanh trên sidebar -->
+          <div class="pt-1">
+            <button
+              id="sidebarSubmitBtn"
+              type="button"
+              onclick="handleSubmitClick()"
+              class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-sm transition"
+            >
+              Nộp bài ngay
+            </button>
+            <button
+              id="sidebarRetryBtn"
+              type="button"
+              onclick="openResetModal()"
+              class="hidden w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm shadow-sm transition"
+            >
+              Làm lại bài mới
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+      Nội dung ôn tập môn Tin học 4 – Học kì I (Năm học 2026–2027) • Bài làm không lưu khi tắt trang để học sinh luyện tập nhiều lần.
+    </div>
+  </footer>
+
+  <!-- Hộp thoại xác nhận làm lại -->
+  <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Làm lại bài ôn tập?</h3>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Tất cả câu trả lời hiện tại sẽ được xóa và vị trí 4 đáp án ở mỗi câu trắc nghiệm sẽ tự động xáo trộn lại.
+      </p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Hủy
+        </button>
+        <button type="button" onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition">
+          Đồng ý làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại xác nhận khi còn câu chưa làm -->
+  <div id="submitConfirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Xác nhận nộp bài</h3>
+      <p id="submitConfirmText" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" onclick="closeSubmitConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Tiếp tục làm
+        </button>
+        <button type="button" onclick="finalizeSubmission()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+          Vẫn nộp bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50"></div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU ĐỀ CƯƠNG TIN HỌC 4 - HỌC KÌ I (2026-2027)
+    // Toàn bộ dữ liệu lấy nguyên văn từ tệp đề cương phần Tin học 4.
+    // Không lưu vào localStorage/sessionStorage để học sinh làm lại nhiều lần.
+    // =========================================================================
+
+    const QUIZ_QUESTIONS_RAW = [
+      {
+        num: 1,
+        question: 'Những phím nào sau đây thuộc hàng phím cơ sở?',
+        options: [
+          { text: 'Q, W, E, R.', isCorrect: false },
+          { text: 'F, G, H, J.', isCorrect: true },
+          { text: 'X, C, V, B.', isCorrect: false },
+          { text: 'U, I, O, P.', isCorrect: false },
+        ],
+      },
+      {
+        num: 2,
+        question: 'Khi em nhập từ khóa vào máy tìm kiếm, em thường nhận được kết quả nào?',
+        options: [
+          { text: 'Danh sách tên tác giả của các bài viết có chứa từ khóa.', isCorrect: false },
+          { text: 'Danh sách các liên kết đến những trang web có nội dung liên quan đến từ khóa.', isCorrect: true },
+          { text: 'Chỉ có địa chỉ trang chủ của các website có liên quan.', isCorrect: false },
+          { text: 'Danh sách các trang web em đã lưu vào mục yêu thích.', isCorrect: false },
+        ],
+      },
+      {
+        num: 3,
+        question: 'Đâu là hành động sử dụng máy tính đúng cách?',
+        options: [
+          { text: 'Dùng dao để cạo vết bẩn trên màn hình.', isCorrect: false },
+          { text: 'Nháy vào Start, chọn Power rồi chọn Shut down để tắt máy tính.', isCorrect: true },
+          { text: 'Tự ý cài bất kì trò chơi nào em thích lên máy tính của trường.', isCorrect: false },
+          { text: 'Rút dây nguồn khi máy tính đang lưu bài để tắt máy nhanh hơn.', isCorrect: false },
+        ],
+      },
+      {
+        num: 4,
+        question: 'Trong phần mềm trình chiếu, ngoài phông chữ và cỡ chữ, nhóm lệnh Font trên dải lệnh Home còn giúp em thay đổi những gì?',
+        options: [
+          { text: 'Kiểu chữ.', isCorrect: false },
+          { text: 'Màu chữ.', isCorrect: false },
+          { text: 'Cả kiểu chữ và màu chữ.', isCorrect: true },
+          { text: 'Khoảng cách giữa các dòng.', isCorrect: false },
+        ],
+      },
+      {
+        num: 5,
+        question: 'Phím nào dài nhất trên bàn phím máy tính thông thường?',
+        options: [
+          { text: 'Phím Enter.', isCorrect: false },
+          { text: 'Phím Spacebar.', isCorrect: true },
+          { text: 'Phím Shift.', isCorrect: false },
+          { text: 'Phím Backspace.', isCorrect: false },
+        ],
+      },
+      {
+        num: 6,
+        question: 'Phương án nào nêu đầy đủ nhất các nhu cầu của con người mà phần mềm có thể đáp ứng?',
+        options: [
+          { text: 'Làm việc và học tập.', isCorrect: false },
+          { text: 'Giải trí và làm việc.', isCorrect: false },
+          { text: 'Học tập, làm việc và giải trí.', isCorrect: true },
+          { text: 'Xem phim và nghe nhạc.', isCorrect: false },
+        ],
+      },
+      {
+        num: 7,
+        question: 'Khi bật chế độ gõ tiếng Việt bằng kiểu Telex, em gõ VIEETJ NAM thì nhận được kết quả nào?',
+        options: [
+          { text: 'VIET NAM.', isCorrect: false },
+          { text: 'VIỆT NAM.', isCorrect: true },
+          { text: 'VIEETJ NAM.', isCorrect: false },
+          { text: 'VIÊT NAM.', isCorrect: false },
+        ],
+      },
+      {
+        num: 8,
+        question: 'Phát biểu nào sau đây về việc sử dụng phần mềm là sai?',
+        options: [
+          { text: 'Một số phần mềm cho phép người dùng sử dụng miễn phí.', isCorrect: false },
+          { text: 'Người tạo ra phần mềm dù sở hữu bản quyền cũng không có quyền cho phép người khác sử dụng phần mềm đó.', isCorrect: true },
+          { text: 'Người dùng phải trả phí để sử dụng một số phần mềm.', isCorrect: false },
+          { text: 'Một số phần mềm cho phép người dùng dùng thử miễn phí trong một thời gian nhất định.', isCorrect: false },
+        ],
+      },
+      {
+        num: 9,
+        question: 'Những phím nào sau đây thuộc hàng chữ phím dưới?',
+        options: [
+          { text: 'Q, W, E, R.', isCorrect: false },
+          { text: 'F, G, H, J.', isCorrect: false },
+          { text: 'X, C, V, B.', isCorrect: true },
+          { text: 'A, S, D, F.', isCorrect: false },
+        ],
+      },
+      {
+        num: 10,
+        question: 'Đâu không phải là lí do chúng ta nên sử dụng phần mềm có bản quyền?',
+        options: [
+          { text: 'Được xem nhiều đoạn video quảng cáo.', isCorrect: true },
+          { text: 'Góp phần bảo vệ thông tin trong máy tính khi sử dụng phần mềm từ nguồn chính thức.', isCorrect: false },
+          { text: 'Có thể được nhà cung cấp hỗ trợ khi phần mềm gặp trục trặc.', isCorrect: false },
+          { text: 'Thể hiện sự tôn trọng công sức của người làm ra phần mềm.', isCorrect: false },
+        ],
+      },
+      {
+        num: 11,
+        question: 'Em muốn tìm thông tin trên Internet nhưng chưa biết địa chỉ trang web. Cách nào giúp em tìm nhanh nhất?',
+        options: [
+          { text: 'Hỏi địa chỉ trang web, ghi ra giấy rồi nhập lại vào trình duyệt.', isCorrect: false },
+          { text: 'Nhập từ khóa phù hợp vào máy tìm kiếm.', isCorrect: true },
+          { text: 'Nhờ người khác tìm hộ.', isCorrect: false },
+          { text: 'Nhập lần lượt các địa chỉ trang web mà em đoán được vào thanh địa chỉ.', isCorrect: false },
+        ],
+      },
+      {
+        num: 12,
+        question: 'Để thay đổi phông chữ, kiểu chữ, màu chữ và cỡ chữ cho văn bản trên trang chiếu, em sử dụng nhóm lệnh nào trên dải lệnh Home?',
+        options: [
+          { text: 'Font.', isCorrect: true },
+          { text: 'Styles.', isCorrect: false },
+          { text: 'Paragraph.', isCorrect: false },
+          { text: 'Clipboard.', isCorrect: false },
+        ],
+      },
+      {
+        num: 13,
+        question: 'Để gõ TIỂU HỌC NHA TRANG bằng kiểu Telex, em dùng dãy kí tự nào?',
+        options: [
+          { text: 'TIEEUR HOCJ NHA TRANG', isCorrect: true },
+          { text: 'TIE6U3 HOC5 NHA TRANG', isCorrect: false },
+          { text: 'TIEU HOC NHA TRANG', isCorrect: false },
+          { text: 'TIEEUS HOCJ NHA TRANG', isCorrect: false },
+        ],
+      },
+      {
+        num: 14,
+        question: 'Bạn nào sau đây sử dụng phần mềm vi phạm bản quyền?',
+        options: [
+          { text: 'An tải phần mềm miễn phí từ trang web của tác giả để học ở nhà.', isCorrect: false },
+          { text: 'Bình mua phần mềm chỉ được cài trên một máy rồi dùng cùng mã để cài thêm cho bạn.', isCorrect: true },
+          { text: 'Chi cài bản dùng thử do nhà phát hành cung cấp và sử dụng trong thời gian cho phép.', isCorrect: false },
+          { text: 'Dũng gửi cho bạn đường dẫn đến trang web của nhà phát hành để bạn tự tải phần mềm.', isCorrect: false },
+        ],
+      },
+    ];
+
+    // Câu 15: Điền từ còn thiếu vào chỗ chấm (...)
+    const Q15_OPTIONS = [
+      'lưu trữ',
+      'hàng phím cơ sở',
+      'phần cứng',
+      'phần cứng và phần mềm',
+    ];
+    const Q15_ITEMS = [
+      {
+        id: 0,
+        before: 'Máy tính là thiết bị ',
+        after: ' thông tin.',
+        answer: 'lưu trữ',
+      },
+      {
+        id: 1,
+        before: 'Đặt các ngón tay ở vị trí xuất phát trên ',
+        after: '.',
+        answer: 'hàng phím cơ sở',
+      },
+      {
+        id: 2,
+        before: 'Phần mềm được lưu trữ trong ',
+        after: ' và điều khiển phần cứng hoạt động.',
+        answer: 'phần cứng',
+      },
+      {
+        id: 3,
+        before: 'Máy tính cần phải có cả ',
+        after: ' để làm việc.',
+        answer: 'phần cứng và phần mềm',
+      },
+    ];
+
+    // Câu 16: Nối 2 cột với nhau
+    const Q16_RIGHT_COL = [
+      { key: 'a', text: 'Đổi tên' },
+      { key: 'b', text: 'Cắt' },
+      { key: 'c', text: 'Dán' },
+      { key: 'd', text: 'Sao chép' },
+      { key: 'e', text: 'Xóa' },
+      { key: 'f', text: 'Di chuyển' },
+    ];
+    const Q16_ITEMS = [
+      { id: 1, label: '1. Copy', answer: 'd' },
+      { id: 2, label: '2. Paste', answer: 'c' },
+      { id: 3, label: '3. Cut', answer: 'b' },
+      { id: 4, label: '4. Rename', answer: 'a' },
+      { id: 5, label: '5. Move to', answer: 'f' },
+      { id: 6, label: '6. Delete', answer: 'e' },
+    ];
+
+    // Câu 17: Đúng ghi Đ, sai ghi S
+    const Q17_ITEMS = [
+      { id: 0, text: '1. Phần cứng được chế tạo bằng kim loại; còn phần mềm được làm từ chất dẻo.', answer: 'S' },
+      { id: 1, text: '2. Sau khi gõ xong một phím, phải đưa ngón tay về vị trí xuất phát tương ứng trên hàng phím cơ sở.', answer: 'Đ' },
+      { id: 2, text: '3. Máy tính sẽ bị nhiễm virus nếu sử dụng các phần mềm có bản quyền.', answer: 'S' },
+      { id: 3, text: '4. Sử dụng khăn ướt để vệ sinh máy tính.', answer: 'S' },
+    ];
+
+    // Câu 18: Chọn từ hoặc cụm từ thích hợp trong ngoặc để điền vào mỗi chỗ trống
+    const Q18_OPTIONS = ['hình ảnh', 'siêu liên kết', 'văn bản', 'âm thanh'];
+    const Q18_ITEMS = [
+      {
+        id: 0,
+        label: 'a)',
+        before: 'Trên trang web, em có thể đọc chữ, xem tranh và nghe ',
+        after: '.',
+        answer: 'âm thanh',
+      },
+      {
+        id: 1,
+        label: 'b)',
+        before: 'Khi nháy chuột vào một ',
+        after: ', em có thể chuyển sang trang web khác.',
+        answer: 'siêu liên kết',
+      },
+      {
+        id: 2,
+        label: 'c)',
+        before: 'Các dòng chữ trong một bài thơ trên trang web là thông tin dạng ',
+        after: '.',
+        answer: 'văn bản',
+      },
+      {
+        id: 3,
+        label: 'd)',
+        before: 'Những bức ảnh chụp sân trường trên trang web của trường là thông tin dạng ',
+        after: '.',
+        answer: 'hình ảnh',
+      },
+    ];
+
+    // Câu 19 & 20: Tự luận
+    const ESSAY_QUESTIONS = {
+      19: {
+        num: 19,
+        question: 'Minh truy cập Internet vào các trang web không phù hợp và không nên xem. Là bạn của Minh, em hãy cho Minh biết có thể gặp những tác hại gì khi cố tình xem thông tin trên trang web không phù hợp với lứa tuổi?',
+        answerLines: [
+          'Khi cố tình xem các trang web không phù hợp với lứa tuổi, Minh có thể gặp những tác hại sau:',
+          '• Tiếp xúc với những thông tin, hình ảnh xấu, bạo lực hoặc không lành mạnh.',
+          '• Bị ảnh hưởng đến suy nghĩ, lời nói và hành vi.',
+          '• Dễ bị lừa đảo, dụ dỗ hoặc đánh cắp thông tin cá nhân.',
+          '• Ảnh hưởng đến sức khỏe, tâm lí và kết quả học tập.',
+        ],
+      },
+      20: {
+        num: 20,
+        question: 'Theo em, việc gõ bàn phím đúng cách mang lại những lợi ích gì?',
+        answerLines: [
+          'Việc gõ bàn phím đúng cách mang lại những lợi ích:',
+          '• Giúp gõ phím nhanh và chính xác hơn.',
+          '• Giúp tiết kiệm thời gian khi soạn thảo văn bản.',
+          '• Hạn chế sai sót khi gõ chữ.',
+          '• Tránh mỏi tay và bảo vệ sức khỏe.',
+        ],
+      },
+    };
+
+    // =========================================================================
+    // TRẠNG THÁI BÀI LÀM (chỉ lưu trong bộ nhớ tạm, tự xóa khi tắt/tải lại trang)
+    // =========================================================================
+    let soundEnabled = true;
+    let synth = null;
+    let isSubmitted = false;
+
+    let shuffledQuizMap = {};
+    let quizAnswers = {};
+    let q15Answers = {};
+    let q16Answers = {};
+    let q17Answers = {};
+    let q18Answers = {};
+    let essayAnswers = { 19: '', 20: '' };
+
+    // Xáo trộn Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = arr.map((item) => ({ ...item }));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Xáo trộn 4 đáp án cho từng câu trắc nghiệm
+    function prepareShuffledQuiz() {
+      const keys = ['A', 'B', 'C', 'D'];
+      shuffledQuizMap = {};
+      QUIZ_QUESTIONS_RAW.forEach((q) => {
+        const shuffled = shuffleArray(q.options).map((opt, idx) => ({
+          key: keys[idx],
+          text: opt.text,
+          isCorrect: opt.isCorrect,
+        }));
+        shuffledQuizMap[q.num] = {
+          num: q.num,
+          question: q.question,
+          options: shuffled,
+        };
+      });
+    }
+
+    // =========================================================================
+    // ÂM THANH & THÔNG BÁO
+    // =========================================================================
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (typeof Tone === 'undefined') return;
+        if (!synth) synth = new Tone.Synth().toDestination();
+        if (Tone.context.state !== 'running') Tone.start();
+        if (type === 'correct') {
+          synth.triggerAttackRelease('C5', '16n');
+          setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 90);
+          setTimeout(() => synth.triggerAttackRelease('G5', '16n'), 180);
+        } else if (type === 'click') {
+          synth.triggerAttackRelease('G4', '32n');
+        }
+      } catch (e) {
+        // Bỏ qua lỗi âm thanh nếu trình duyệt chặn tự động phát
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // KIỂM TRA TRẠNG THÁI TỪNG CÂU & CẬP NHẬT ĐIỀU HƯỚNG
+    // =========================================================================
+    function getQuestionStatus(num) {
+      // Trả về: 'unanswered' | 'answered' | 'correct' | 'wrong' | 'essay-submitted'
+      if (shuffledQuizMap[num]) {
+        const ans = quizAnswers[num];
+        if (!isSubmitted) return ans ? 'answered' : 'unanswered';
+        const correctOpt = shuffledQuizMap[num].options.find((o) => o.isCorrect);
+        return ans === correctOpt.key ? 'correct' : 'wrong';
+      }
+      if (num === 15) {
+        const allDone = Q15_ITEMS.every((item) => q15Answers[item.id]);
+        if (!isSubmitted) return allDone ? 'answered' : 'unanswered';
+        const allRight = Q15_ITEMS.every((item) => q15Answers[item.id] === item.answer);
+        return allRight ? 'correct' : 'wrong';
+      }
+      if (num === 16) {
+        const allDone = Q16_ITEMS.every((item) => q16Answers[item.id]);
+        if (!isSubmitted) return allDone ? 'answered' : 'unanswered';
+        const allRight = Q16_ITEMS.every((item) => q16Answers[item.id] === item.answer);
+        return allRight ? 'correct' : 'wrong';
+      }
+      if (num === 17) {
+        const allDone = Q17_ITEMS.every((item) => q17Answers[item.id]);
+        if (!isSubmitted) return allDone ? 'answered' : 'unanswered';
+        const allRight = Q17_ITEMS.every((item) => q17Answers[item.id] === item.answer);
+        return allRight ? 'correct' : 'wrong';
+      }
+      if (num === 18) {
+        const allDone = Q18_ITEMS.every((item) => q18Answers[item.id]);
+        if (!isSubmitted) return allDone ? 'answered' : 'unanswered';
+        const allRight = Q18_ITEMS.every((item) => q18Answers[item.id] === item.answer);
+        return allRight ? 'correct' : 'wrong';
+      }
+      if (ESSAY_QUESTIONS[num]) {
+        const hasText = (essayAnswers[num] || '').trim().length > 0;
+        if (!isSubmitted) return hasText ? 'answered' : 'unanswered';
+        return hasText ? 'essay-submitted' : 'wrong';
+      }
+      return 'unanswered';
+    }
+
+    function countAnsweredQuestions() {
+      let done = 0;
+      for (let num = 1; num <= 20; num++) {
+        if (getQuestionStatus(num) !== 'unanswered') done++;
+      }
+      return done;
+    }
+
+    function updateProgressAndNav() {
+      const done = countAnsweredQuestions();
+      const percent = Math.round((done / 20) * 100);
+
+      document.getElementById('sidebarProgressBar').style.width = percent + '%';
+      document.getElementById('sidebarProgressText').textContent = `${done} / 20`;
+      document.getElementById('mobileProgressCount').textContent = `${done} / 20`;
+      document.getElementById('mobileNavHint').textContent = `${done}/20 đã làm`;
+
+      const buildNavButtons = (sizeClass) => {
+        let html = '';
+        for (let num = 1; num <= 20; num++) {
+          const st = getQuestionStatus(num);
+          let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+          if (st === 'answered') cls = 'bg-blue-600 text-white border-blue-600 shadow-sm';
+          else if (st === 'correct') cls = 'bg-emerald-500 text-white border-emerald-500';
+          else if (st === 'wrong') cls = 'bg-red-500 text-white border-red-500';
+          else if (st === 'essay-submitted') cls = 'bg-sky-500 text-white border-sky-500';
+
+          html += `
+            <button
+              type="button"
+              onclick="scrollToQuestion(${num})"
+              class="${sizeClass} rounded-xl border font-bold transition flex items-center justify-center ${cls}"
+              title="Đi tới Câu ${num}"
+            >${num}</button>
+          `;
+        }
+        return html;
+      };
+
+      document.getElementById('desktopQuestionNav').innerHTML = buildNavButtons('h-9 text-xs');
+      document.getElementById('mobileQuestionNav').innerHTML = buildNavButtons('h-8 text-xs');
+    }
+
+    function scrollToQuestion(num) {
+      const el = document.getElementById(`question-${num}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // RENDER TOÀN BỘ 20 CÂU HỎI & CẬP NHẬT CỤC BỘ TỪNG CARD (KHÔNG GIẬT TRANG)
+    // =========================================================================
+    function renderAllQuestions() {
+      const container = document.getElementById('allQuestionsContainer');
+      let html = '';
+      for (let num = 1; num <= 20; num++) {
+        html += `<div id="question-${num}" class="question-card">${buildQuestionHtml(num)}</div>`;
+      }
+      container.innerHTML = html;
+      updateProgressAndNav();
+    }
+
+    function refreshSingleQuestion(num) {
+      const wrapper = document.getElementById(`question-${num}`);
+      if (wrapper) {
+        wrapper.innerHTML = buildQuestionHtml(num);
+      }
+      updateProgressAndNav();
+    }
+
+    function buildQuestionHtml(num) {
+      if (shuffledQuizMap[num]) return buildQuizCardHtml(shuffledQuizMap[num]);
+      if (num === 15) return buildQ15CardHtml();
+      if (num === 16) return buildQ16CardHtml();
+      if (num === 17) return buildQ17CardHtml();
+      if (num === 18) return buildQ18CardHtml();
+      if (ESSAY_QUESTIONS[num]) return buildEssayCardHtml(ESSAY_QUESTIONS[num]);
+      return '';
+    }
+
+    // --- 1. Thẻ câu Trắc nghiệm (Câu 1 – Câu 14) ---
+    function buildQuizCardHtml(q) {
+      const selectedKey = quizAnswers[q.num];
+      const correctOpt = q.options.find((o) => o.isCorrect);
+      const isCorrect = isSubmitted && selectedKey === correctOpt.key;
+
+      let badgeHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500 shrink-0">Chưa chọn</span>';
+      if (isSubmitted) {
+        badgeHtml = isCorrect
+          ? '<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 shrink-0">Đúng ✓</span>'
+          : '<span class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700 shrink-0">Sai ✗</span>';
+      } else if (selectedKey) {
+        badgeHtml = `<span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700 shrink-0">Đã chọn ${selectedKey}</span>`;
+      }
+
+      const optionsHtml = q.options
+        .map((opt) => {
+          let btnClass = 'border-slate-200 bg-slate-50/70 hover:bg-blue-50/80 hover:border-blue-300 text-slate-800';
+          let keyBadgeClass = 'bg-white border-slate-300 text-slate-700';
+
+          if (isSubmitted) {
+            if (opt.isCorrect) {
+              btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold ring-2 ring-emerald-200';
+              keyBadgeClass = 'bg-emerald-600 border-emerald-600 text-white';
+            } else if (opt.key === selectedKey && !opt.isCorrect) {
+              btnClass = 'border-red-500 bg-red-50 text-red-700 font-bold ring-2 ring-red-200';
+              keyBadgeClass = 'bg-red-600 border-red-600 text-white';
+            } else {
+              btnClass = 'border-slate-200 bg-white text-slate-400';
+              keyBadgeClass = 'bg-slate-50 border-slate-200 text-slate-400';
+            }
+          } else if (opt.key === selectedKey) {
+            btnClass = 'border-blue-600 bg-blue-50 text-blue-950 font-semibold ring-2 ring-blue-200';
+            keyBadgeClass = 'bg-blue-600 border-blue-600 text-white';
+          }
+
+          return `
+            <button
+              type="button"
+              ${isSubmitted ? 'disabled' : ''}
+              onclick="selectQuizOption(${q.num}, '${opt.key}')"
+              class="w-full text-left p-3.5 rounded-2xl border-2 transition flex items-start gap-3 ${btnClass} ${isSubmitted ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}"
+            >
+              <span class="w-7 h-7 rounded-xl border flex items-center justify-center font-extrabold text-sm shrink-0 transition ${keyBadgeClass}">
+                ${opt.key}
+              </span>
+              <span class="text-sm sm:text-base leading-snug pt-0.5">${opt.text}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      let feedbackHtml = '';
+      if (isSubmitted) {
+        if (isCorrect) {
+          feedbackHtml = `
+            <div class="mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 flex items-start gap-2">
+              <span class="shrink-0">✓</span>
+              <span>Chính xác! Đáp án đúng là <strong class="text-emerald-800">${correctOpt.key}. ${correctOpt.text}</strong></span>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="mt-4 text-sm font-bold bg-red-50 border border-red-200 rounded-2xl px-4 py-3 space-y-1">
+              <div class="text-red-700 flex items-start gap-2">
+                <span class="shrink-0">✗</span>
+                <span>${selectedKey ? `Em chọn đáp án <strong>${selectedKey}</strong> (chưa đúng).` : 'Em chưa chọn đáp án.'}</span>
+              </div>
+              <div class="text-emerald-700 pl-5">
+                Đáp án đúng: <strong>${correctOpt.key}. ${correctOpt.text}</strong>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed flex-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-xl bg-blue-100 text-blue-700 mr-2 text-sm font-extrabold">Câu ${q.num}</span>
+              ${q.question}
+            </h3>
+            ${badgeHtml}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    // --- 2. Thẻ Câu 15 (Điền từ còn thiếu vào chỗ chấm) ---
+    function buildQ15CardHtml() {
+      let correctCount = 0;
+      Q15_ITEMS.forEach((item) => {
+        if (q15Answers[item.id] === item.answer) correctCount++;
+      });
+
+      let badgeHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">Điền từ</span>';
+      if (isSubmitted) {
+        badgeHtml =
+          correctCount === Q15_ITEMS.length
+            ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Đúng ${correctCount}/${Q15_ITEMS.length} ✓</span>`
+            : `<span class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700">Đúng ${correctCount}/${Q15_ITEMS.length}</span>`;
+      }
+
+      const rowsHtml = Q15_ITEMS.map((item) => {
+        const val = q15Answers[item.id] || '';
+        const isRight = val === item.answer;
+        let rowClass = 'border-slate-200 bg-slate-50/70';
+        if (isSubmitted) {
+          rowClass = isRight ? 'border-emerald-500 bg-emerald-50/80' : 'border-red-500 bg-red-50/80';
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border-2 ${rowClass} space-y-2">
+            <div class="text-sm sm:text-base text-slate-800 font-medium leading-loose flex flex-wrap items-center gap-1.5">
+              <span>- ${item.before}</span>
+              <select
+                ${isSubmitted ? 'disabled' : ''}
+                onchange="handleQ15Change(${item.id}, this.value)"
+                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-blue-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none disabled:bg-white/80"
+              >
+                <option value="">-- Chọn từ điền --</option>
+                ${Q15_OPTIONS.map((opt) => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+              <span>${item.after}</span>
+            </div>
+            ${
+              isSubmitted
+                ? isRight
+                  ? '<div class="text-xs font-bold text-emerald-700">Đúng ✓</div>'
+                  : `<div class="text-xs font-bold space-y-0.5"><div class="text-red-600">Sai ✗</div><div class="text-emerald-700">Đáp án đúng: ${item.answer}</div></div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-xl bg-blue-100 text-blue-700 mr-2 text-sm">Câu 15</span>
+              Điền từ còn thiếu vào chỗ chấm (…)
+            </h3>
+            ${badgeHtml}
+          </div>
+          <div class="space-y-3">
+            ${rowsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // --- 3. Thẻ Câu 16 (Nối 2 cột với nhau) ---
+    function buildQ16CardHtml() {
+      let correctCount = 0;
+      Q16_ITEMS.forEach((item) => {
+        if (q16Answers[item.id] === item.answer) correctCount++;
+      });
+
+      let badgeHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">Nối cột</span>';
+      if (isSubmitted) {
+        badgeHtml =
+          correctCount === Q16_ITEMS.length
+            ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Đúng ${correctCount}/${Q16_ITEMS.length} ✓</span>`
+            : `<span class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700">Đúng ${correctCount}/${Q16_ITEMS.length}</span>`;
+      }
+
+      const rightColHtml = Q16_RIGHT_COL.map(
+        (col) => `
+          <li class="p-3 bg-white rounded-xl border border-slate-200">
+            <strong class="text-blue-700">${col.key}.</strong> ${col.text}
+          </li>
+        `
+      ).join('');
+
+      const leftItemsHtml = Q16_ITEMS.map((item) => {
+        const val = q16Answers[item.id] || '';
+        const isRight = val === item.answer;
+        let rowClass = 'border-slate-200 bg-white';
+        if (isSubmitted) {
+          rowClass = isRight ? 'border-emerald-500 bg-emerald-50/80' : 'border-red-500 bg-red-50/80';
+        }
+
+        return `
+          <div class="p-3 rounded-xl border-2 ${rowClass} space-y-1.5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-bold text-sm text-slate-800">${item.label}</span>
+              <select
+                ${isSubmitted ? 'disabled' : ''}
+                onchange="handleQ16Change(${item.id}, this.value)"
+                class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-blue-700 focus:border-blue-500 focus:outline-none disabled:bg-white/80"
+              >
+                <option value="">-- Nối với --</option>
+                ${Q16_RIGHT_COL.map((col) => `<option value="${col.key}" ${val === col.key ? 'selected' : ''}>Nối với ${col.key}.</option>`).join('')}
+              </select>
+            </div>
+            ${
+              isSubmitted
+                ? isRight
+                  ? '<div class="text-xs font-bold text-emerald-700">Đúng ✓</div>'
+                  : `<div class="text-xs font-bold space-y-0.5"><div class="text-red-600">Sai ✗</div><div class="text-emerald-700">Đáp án đúng: nối với ${item.answer}.</div></div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-xl bg-blue-100 text-blue-700 mr-2 text-sm">Câu 16</span>
+              Nối 2 cột với nhau
+            </h3>
+            ${badgeHtml}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Cột phải – Ý nghĩa</div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                ${rightColHtml}
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Cột trái – Chọn chữ cái nối đúng</div>
+              <div class="space-y-2.5">${leftItemsHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // --- 4. Thẻ Câu 17 (Đúng ghi Đ, sai ghi S) ---
+    function buildQ17CardHtml() {
+      let correctCount = 0;
+      Q17_ITEMS.forEach((item) => {
+        if (q17Answers[item.id] === item.answer) correctCount++;
+      });
+
+      let badgeHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">Đúng / Sai</span>';
+      if (isSubmitted) {
+        badgeHtml =
+          correctCount === Q17_ITEMS.length
+            ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Đúng ${correctCount}/${Q17_ITEMS.length} ✓</span>`
+            : `<span class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700">Đúng ${correctCount}/${Q17_ITEMS.length}</span>`;
+      }
+
+      const rowsHtml = Q17_ITEMS.map((item) => {
+        const val = q17Answers[item.id];
+        const isRight = val === item.answer;
+        let rowBg = 'bg-white';
+        if (isSubmitted) {
+          rowBg = isRight ? 'bg-emerald-50/70' : 'bg-red-50/70';
+        }
+
+        const btnClass = (choice) => {
+          if (isSubmitted) {
+            if (choice === item.answer) return 'bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-200';
+            if (choice === val && val !== item.answer) return 'bg-red-600 text-white border-red-600 ring-2 ring-red-200';
+            return 'bg-white text-slate-400 border-slate-200';
+          }
+          return val === choice
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-blue-50 hover:border-blue-300';
+        };
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 ${rowBg}">
+            <div class="space-y-1">
+              <div class="text-sm sm:text-base text-slate-800 font-medium">${item.text}</div>
+              ${
+                isSubmitted
+                  ? isRight
+                    ? '<div class="text-xs font-bold text-emerald-700">Chính xác ✓</div>'
+                    : `<div class="text-xs font-bold space-y-0.5"><div class="text-red-600">Chưa đúng ✗</div><div class="text-emerald-700">Đáp án đúng: ${item.answer}</div></div>`
+                  : ''
+              }
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                ${isSubmitted ? 'disabled' : ''}
+                onclick="selectQ17(${item.id}, 'Đ')"
+                class="w-12 py-2 rounded-xl border-2 font-extrabold text-sm transition ${btnClass('Đ')} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}"
+              >Đ</button>
+              <button
+                type="button"
+                ${isSubmitted ? 'disabled' : ''}
+                onclick="selectQ17(${item.id}, 'S')"
+                class="w-12 py-2 rounded-xl border-2 font-extrabold text-sm transition ${btnClass('S')} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}"
+              >S</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-xl bg-blue-100 text-blue-700 mr-2 text-sm">Câu 17</span>
+              Đúng ghi Đ, sai ghi S.
+            </h3>
+            ${badgeHtml}
+          </div>
+          <div class="divide-y divide-slate-200/80 border border-slate-200 rounded-2xl overflow-hidden">
+            ${rowsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // --- 5. Thẻ Câu 18 (Chọn từ hoặc cụm từ thích hợp trong ngoặc) ---
+    function buildQ18CardHtml() {
+      let correctCount = 0;
+      Q18_ITEMS.forEach((item) => {
+        if (q18Answers[item.id] === item.answer) correctCount++;
+      });
+
+      let badgeHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">Điền từ</span>';
+      if (isSubmitted) {
+        badgeHtml =
+          correctCount === Q18_ITEMS.length
+            ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Đúng ${correctCount}/${Q18_ITEMS.length} ✓</span>`
+            : `<span class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700">Đúng ${correctCount}/${Q18_ITEMS.length}</span>`;
+      }
+
+      const rowsHtml = Q18_ITEMS.map((item) => {
+        const val = q18Answers[item.id] || '';
+        const isRight = val === item.answer;
+        let rowClass = 'border-slate-200 bg-slate-50/70';
+        if (isSubmitted) {
+          rowClass = isRight ? 'border-emerald-500 bg-emerald-50/80' : 'border-red-500 bg-red-50/80';
+        }
+
+        return `
+          <div class="p-4 rounded-2xl border-2 ${rowClass} space-y-2">
+            <div class="text-sm sm:text-base text-slate-800 font-medium leading-loose flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-blue-700">${item.label}</span>
+              <span>${item.before}</span>
+              <select
+                ${isSubmitted ? 'disabled' : ''}
+                onchange="handleQ18Change(${item.id}, this.value)"
+                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-blue-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none disabled:bg-white/80"
+              >
+                <option value="">-- Chọn đáp án --</option>
+                ${Q18_OPTIONS.map((opt) => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+              <span>${item.after}</span>
+            </div>
+            ${
+              isSubmitted
+                ? isRight
+                  ? '<div class="text-xs font-bold text-emerald-700">Đúng ✓</div>'
+                  : `<div class="text-xs font-bold space-y-0.5"><div class="text-red-600">Sai ✗</div><div class="text-emerald-700">Đáp án đúng: ${item.answer}</div></div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed flex-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-xl bg-blue-100 text-blue-700 mr-2 text-sm">Câu 18</span>
+              Em hãy chọn từ hoặc cụm từ thích hợp trong ngoặc để điền vào mỗi chỗ trống. Mỗi đáp án dùng một lần.
+            </h3>
+            ${badgeHtml}
+          </div>
+
+          <div class="mb-4 px-4 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 text-sm font-bold text-sky-800 flex flex-wrap items-center gap-2">
+            <span class="text-xs uppercase tracking-wider text-sky-600">Từ gợi ý:</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">hình ảnh</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">siêu liên kết</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">văn bản</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200">âm thanh</span>
+          </div>
+
+          <div class="space-y-3">
+            ${rowsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // --- 6. Thẻ Câu Tự luận (Câu 19, 20) ---
+    function buildEssayCardHtml(q) {
+      const userText = essayAnswers[q.num] || '';
+      const hasAnswer = userText.trim().length > 0;
+      const safeText = userText
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      let badgeHtml = '<span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 shrink-0">Tự luận</span>';
+      if (isSubmitted) {
+        badgeHtml = hasAnswer
+          ? '<span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-800 shrink-0">Đã trả lời • Tự đối chiếu</span>'
+          : '<span class="text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700 shrink-0">Chưa nhập nội dung</span>';
+      }
+
+      return `
+        <article class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed flex-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-xl bg-amber-100 text-amber-800 mr-2 text-sm">Câu ${q.num}</span>
+              ${q.question}
+            </h3>
+            ${badgeHtml}
+          </div>
+
+          <textarea
+            rows="4"
+            autocomplete="off"
+            ${isSubmitted ? 'readonly' : ''}
+            oninput="handleEssayInput(${q.num}, this.value)"
+            placeholder="Em hãy nhập câu trả lời của mình vào đây..."
+            class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 focus:outline-none text-sm sm:text-base text-slate-800 bg-slate-50/70 focus:bg-white transition ${isSubmitted ? 'bg-slate-100 text-slate-700' : ''}"
+          >${safeText}</textarea>
+
+          ${
+            isSubmitted
+              ? `<div class="mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm sm:text-base space-y-1.5">
+                   <div class="font-extrabold text-emerald-700">Đáp án đúng để em kiểm tra:</div>
+                   ${q.answerLines.map((line) => `<p class="font-semibold leading-relaxed">${line}</p>`).join('')}
+                 </div>`
+              : ''
+          }
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // XỬ LÝ TƯƠNG TÁC (chỉ cập nhật đúng câu vừa thao tác -> mượt mà, không giật)
+    // =========================================================================
+    function selectQuizOption(num, key) {
+      if (isSubmitted) return;
+      playTone('click');
+      quizAnswers[num] = key;
+      refreshSingleQuestion(num);
+    }
+
+    function handleQ15Change(id, value) {
+      if (isSubmitted) return;
+      q15Answers[id] = value;
+      updateProgressAndNav();
+    }
+
+    function handleQ16Change(id, value) {
+      if (isSubmitted) return;
+      q16Answers[id] = value;
+      updateProgressAndNav();
+    }
+
+    function selectQ17(id, value) {
+      if (isSubmitted) return;
+      playTone('click');
+      q17Answers[id] = value;
+      refreshSingleQuestion(17);
+    }
+
+    function handleQ18Change(id, value) {
+      if (isSubmitted) return;
+      q18Answers[id] = value;
+      updateProgressAndNav();
+    }
+
+    function handleEssayInput(num, value) {
+      if (isSubmitted) return;
+      essayAnswers[num] = value;
+      updateProgressAndNav();
+    }
+
+    // =========================================================================
+    // NỘP BÀI & CHẤM ĐIỂM TOÀN BỘ
+    // =========================================================================
+    function handleSubmitClick() {
+      if (isSubmitted) return;
+      const done = countAnsweredQuestions();
+      if (done < 20) {
+        const remaining = 20 - done;
+        document.getElementById('submitConfirmText').textContent =
+          `Em còn ${remaining} câu chưa hoàn thành. Em có muốn tiếp tục làm hay vẫn nộp bài ngay?`;
+        const modal = document.getElementById('submitConfirmModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        finalizeSubmission();
+      }
+    }
+
+    function closeSubmitConfirmModal() {
+      const modal = document.getElementById('submitConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finalizeSubmission() {
+      closeSubmitConfirmModal();
+      isSubmitted = true;
+      playTone('correct');
+
+      let correctTotal = 0;
+      let wrongTotal = 0;
+
+      // Chấm 14 câu trắc nghiệm (Câu 1 – Câu 14)
+      QUIZ_QUESTIONS_RAW.forEach((q) => {
+        const correctOpt = shuffledQuizMap[q.num].options.find((o) => o.isCorrect);
+        if (quizAnswers[q.num] === correctOpt.key) correctTotal++;
+        else wrongTotal++;
+      });
+
+      // Chấm Câu 15, 16, 17, 18
+      if (Q15_ITEMS.every((item) => q15Answers[item.id] === item.answer)) correctTotal++;
+      else wrongTotal++;
+
+      if (Q16_ITEMS.every((item) => q16Answers[item.id] === item.answer)) correctTotal++;
+      else wrongTotal++;
+
+      if (Q17_ITEMS.every((item) => q17Answers[item.id] === item.answer)) correctTotal++;
+      else wrongTotal++;
+
+      if (Q18_ITEMS.every((item) => q18Answers[item.id] === item.answer)) correctTotal++;
+      else wrongTotal++;
+
+      // Lời khen phù hợp với học sinh lớp 4 (Tổng 18 câu chấm tự động)
+      let praise = 'Em hãy xem lại các đáp án đúng màu xanh bên dưới và thử làm lại nhé!';
+      if (correctTotal === 18) praise = 'Xuất sắc! Em đã làm đúng toàn bộ các câu chấm tự động!';
+      else if (correctTotal >= 15) praise = 'Giỏi lắm! Em đã nắm rất vững kiến thức Tin học lớp 4!';
+      else if (correctTotal >= 11) praise = 'Khá tốt! Em xem lại những câu chưa đúng để đạt điểm tuyệt đối nhé!';
+
+      document.getElementById('scoreCorrect').textContent = correctTotal;
+      document.getElementById('scoreWrong').textContent = wrongTotal;
+      document.getElementById('submittedBannerTitle').textContent = praise;
+      document.getElementById('submittedBannerDetail').textContent =
+        `Em làm đúng ${correctTotal}/18 câu trắc nghiệm & điền/nối/đúng-sai. Với 2 câu tự luận (Câu 19, 20), em hãy tự đối chiếu câu trả lời của mình với đáp án chuẩn bên dưới.`;
+
+      document.getElementById('submittedBanner').classList.remove('hidden');
+      document.getElementById('legendGraded').classList.remove('hidden');
+      document.getElementById('legendGraded').classList.add('flex');
+
+      document.getElementById('submitBtn').classList.add('hidden');
+      document.getElementById('retryBottomBtn').classList.remove('hidden');
+      document.getElementById('sidebarSubmitBtn').classList.add('hidden');
+      document.getElementById('sidebarRetryBtn').classList.remove('hidden');
+
+      document.getElementById('submitTitle').textContent = 'Bài làm đã được chấm!';
+      document.getElementById('submitHint').textContent =
+        'Em hãy cuộn lên xem chi tiết đúng/sai của từng câu hỏi hoặc bấm Làm lại để luyện tập thêm.';
+
+      renderAllQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã nộp bài! Đúng ${correctTotal}/18 câu chấm tự động.`);
+    }
+
+    // =========================================================================
+    // LÀM LẠI BÀI MỚI (XÓA DỮ LIỆU & XÁO TRỘN LẠI 4 ĐÁP ÁN TRẮC NGHIỆM)
+    // =========================================================================
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      playTone('click');
+      isSubmitted = false;
+      quizAnswers = {};
+      q15Answers = {};
+      q16Answers = {};
+      q17Answers = {};
+      q18Answers = {};
+      essayAnswers = { 19: '', 20: '' };
+
+      prepareShuffledQuiz();
+
+      document.getElementById('submittedBanner').classList.add('hidden');
+      document.getElementById('legendGraded').classList.add('hidden');
+      document.getElementById('legendGraded').classList.remove('flex');
+
+      document.getElementById('submitBtn').classList.remove('hidden');
+      document.getElementById('retryBottomBtn').classList.add('hidden');
+      document.getElementById('sidebarSubmitBtn').classList.remove('hidden');
+      document.getElementById('sidebarRetryBtn').classList.add('hidden');
+
+      document.getElementById('submitTitle').textContent = 'Hoàn thành bài ôn tập?';
+      document.getElementById('submitHint').textContent =
+        'Hãy kiểm tra lại các câu trả lời trước khi nộp bài nhé!';
+
+      renderAllQuestions();
+      closeResetModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Đã tạo lượt làm bài mới và xáo trộn đáp án!');
+    }
+
+    // =========================================================================
+    // KHỞI TẠO KHI TẢI TRANG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      prepareShuffledQuiz();
+      renderAllQuestions();
+    });
+  </script>
+</body>
+</html>
