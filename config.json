@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-08T01:24:50.644Z",
+  "banner": "",
+  "theme": {
+    "fontFamily": "'Be Vietnam Pro', Inter, sans-serif",
+    "pageBg": "#ffffff",
+    "sidebarBg": "#f1f3f5",
+    "sidebarText": "#0f172a",
+    "btnMode": "image",
+    "btnBg": "#00a651",
+    "btnActiveBg": "#007337",
+    "btnText": "#ffffff",
+    "btnWidth": 200,
+    "btnHeight": 40,
+    "btnBgImage": "",
+    "btnImgFit": "100% 100%"
+  },
+  "homePage": {
+    "badge": "THÔNG BÁO TRANG CHỦ",
+    "title": "Chào mừng các em học sinh!",
+    "subtitle": "Hãy chọn môn học và bấm vào nút Lớp / Bài ôn tập ở cột bên trái để bắt đầu. Các em có thể bấm Thu gọn menu để xem bài tập toàn màn hình rộng rãi hơn.",
+    "content": "Chào mừng các em học sinh!\n\nHãy chọn môn học và bấm vào nút Lớp / Bài ôn tập ở cột bên trái để bắt đầu. Các em có thể bấm Thu gọn menu để xem bài tập toàn màn hình rộng rãi hơn.",
+    "announcements": [
+      {
+        "date": "Thông báo mới",
+        "title": "Sẵn sàng trải nghiệm các bài học tương tác",
+        "detail": "Hãy chọn từng bài ở cột menu bên trái hoặc bấm vào danh sách lối tắt bên dưới để mở nội dung."
+      }
+    ],
+    "showQuickLinks": true
+  },
+  "footer": {
+    "orgName": "ITT CLUB - CÂU LẠC BỘ TIN HỌC TRẺ",
+    "description": "Nền tảng chia sẻ bài giảng, bài tập tương tác và tài liệu học tập trực tuyến.",
+    "contact": "",
+    "copyright": "© 2026 ITT club"
+  },
+  "topics": [
+    {
+      "id": "topic-1",
+      "title": "Tin học",
+      "isOpen": true,
+      "lessons": [
+        {
+          "id": "t1-l1",
+          "title": "Lớp 3",
+          "url": "https://hqphuc.github.io/ontap/tin_hoc_3_hk1_2026_2027.html",
+          "subtitle": "Tổng quan về Thiết kế UX/UI hiện đại"
+        },
+        {
+          "id": "t1-l2",
+          "title": "Lớp 4",
+          "url": "https://hqphuc.github.io/ontap/tin_hoc_4_hk1_2026_2027.html",
+          "subtitle": "Thiết kế giao diện người dùng (UI)"
+        },
+        {
+          "id": "t1-l3",
+          "title": "Lớp 5",
+          "url": "https://hqphuc.github.io/ontap/tin_hoc_5_hk1_2026_2027.html",
+          "subtitle": "Trải nghiệm người dùng (UX)"
+        }
+      ]
+    }
+  ]
+}
