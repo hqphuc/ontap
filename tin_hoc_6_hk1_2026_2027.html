@@ -62,14 +62,14 @@
             MÔN TIN HỌC – LỚP 6
           </h1>
           <p class="text-sm sm:text-base text-blue-100 mt-2 leading-relaxed">
-            Gồm <strong>24 câu hỏi</strong> chia làm 3 phần: <strong>Phần I</strong> Trắc nghiệm nhiều lựa chọn (16 câu), <strong>Phần II</strong> Trắc nghiệm Đúng – Sai (4 câu – 16 ý) và <strong>Phần III</strong> Tự luận (4 câu) chấm tự động theo đại ý.
+            Gồm <strong>28 câu hỏi</strong> chia làm 3 phần: <strong>Phần I</strong> Trắc nghiệm nhiều lựa chọn (16 câu), <strong>Phần II</strong> Trắc nghiệm Đúng – Sai (8 câu – 32 ý) và <strong>Phần III</strong> Tự luận (4 câu) chấm tự động theo đại ý.
           </p>
 
           <!-- 3 thông số bài ôn tập -->
           <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-5">
             <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 text-center">
               <div class="text-xs text-blue-100 font-semibold">Tổng số câu</div>
-              <div class="text-lg sm:text-xl font-black mt-0.5">24 câu</div>
+              <div class="text-lg sm:text-xl font-black mt-0.5">28 câu</div>
             </div>
             <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 text-center">
               <div class="text-xs text-blue-100 font-semibold">Thời gian</div>
@@ -124,7 +124,7 @@
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 space-y-1.5">
             <div class="font-extrabold text-slate-800">Lưu ý &amp; cơ cấu thang điểm (10 điểm):</div>
             <p>• <strong>Phần I (4,0 điểm):</strong> 16 câu trắc nghiệm nhiều lựa chọn (0,25 điểm/câu), tự động xáo trộn đáp án mỗi lượt làm.</p>
-            <p>• <strong>Phần II (4,0 điểm):</strong> 4 câu trắc nghiệm Đúng – Sai (1,0 điểm/câu, mỗi ý đúng được 0,25 điểm).</p>
+            <p>• <strong>Phần II (4,0 điểm):</strong> 8 câu trắc nghiệm Đúng – Sai (0,5 điểm/câu, mỗi ý đúng được 0,125 điểm).</p>
             <p>• <strong>Phần III (2,0 điểm):</strong> 4 câu tự luận (0,5 điểm/câu), chấm tự động theo đại ý (không phân biệt chữ hoa/thường hay dấu câu) kèm đáp án chi tiết.</p>
           </div>
 
@@ -190,7 +190,7 @@
             title="Xem bảng tiến độ làm bài"
           >
             <span>📋</span>
-            <span id="headerMobileProgress">0/24</span>
+            <span id="headerMobileProgress">0/28</span>
           </button>
 
           <!-- Bật/Tắt âm thanh -->
@@ -227,7 +227,7 @@
           <div id="mobileQuestionNavP1" class="grid grid-cols-8 gap-1.5"></div>
         </div>
         <div>
-          <div class="text-[11px] font-bold text-teal-600 mb-1.5">Phần II: Đúng – Sai (Câu 1 – 4)</div>
+          <div class="text-[11px] font-bold text-teal-600 mb-1.5">Phần II: Đúng – Sai (Câu 1 – 8)</div>
           <div id="mobileQuestionNavP2" class="grid grid-cols-8 gap-1.5"></div>
         </div>
         <div>
@@ -312,8 +312,12 @@
               </div>
               <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">TIN HỌC LỚP 6</h1>
               <p class="text-sm text-blue-100 leading-relaxed">
-                Em hãy hoàn thành lần lượt <strong>Phần I (16 câu trắc nghiệm)</strong>, <strong>Phần II (4 câu Đúng – Sai)</strong> và <strong>Phần III (4 câu tự luận)</strong> rồi bấm <strong>Nộp bài</strong>.
+                Em hãy hoàn thành lần lượt <strong>Phần I (16 câu trắc nghiệm)</strong>, <strong>Phần II (8 câu Đúng – Sai)</strong> và <strong>Phần III (4 câu tự luận)</strong> rồi bấm <strong>Nộp bài</strong>.
               </p>
+            </div>
+            <div class="lg:hidden bg-white/15 rounded-2xl px-4 py-3 text-center shrink-0">
+              <div class="text-xs text-blue-100 font-semibold">Đã làm</div>
+              <div id="mobileProgressCount" class="text-lg font-extrabold text-white">0 / 28</div>
             </div>
             <div class="lg:hidden bg-white/15 rounded-2xl px-4 py-3 text-center shrink-0">
               <div class="text-xs text-blue-100 font-semibold">Đã làm</div>
@@ -370,7 +374,7 @@
           <div class="shrink-0">
             <div class="flex items-center justify-between mb-2">
               <span class="text-sm font-extrabold text-slate-800">Tiến độ làm bài</span>
-              <span id="sidebarProgressText" class="text-sm font-extrabold text-blue-600">0 / 24</span>
+              <span id="sidebarProgressText" class="text-sm font-extrabold text-blue-600">0 / 28</span>
             </div>
             <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
               <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -383,7 +387,7 @@
               <div id="desktopQuestionNavP1" class="grid grid-cols-5 gap-1.5"></div>
             </div>
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-teal-600 mb-2">Phần II: Đúng – Sai (1–4)</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-teal-600 mb-2">Phần II: Đúng – Sai (1–8)</div>
               <div id="desktopQuestionNavP2" class="grid grid-cols-4 gap-1.5"></div>
             </div>
             <div>
@@ -493,192 +497,25 @@
     // =========================================================================
     // CẤU HÌNH ĐỀ ÔN TẬP TIN HỌC 6 – HỌC KÌ I (2026–2027)
     // =========================================================================
-    const TOTAL_QUESTIONS = 24;
+    const TOTAL_QUESTIONS = 28;
     const EXAM_DURATION_SECONDS = 45 * 60; // 45 phút
     const STORAGE_KEY_HISTORY = 'exam_tin_hoc_6_hk1_26_27_history_v1';
     const STORAGE_KEY_LAST_STUDENT = 'exam_tin_hoc_6_hk1_26_27_last_student_v1';
 
     // Danh sách ID câu hỏi theo 3 phần
     const PART_1_IDS = Array.from({ length: 16 }, (_, i) => `P1_Q${i + 1}`);
-    const PART_2_IDS = Array.from({ length: 4 }, (_, i) => `P2_Q${i + 1}`);
+    const PART_2_IDS = Array.from({ length: 8 }, (_, i) => `P2_Q${i + 1}`);
     const PART_3_IDS = Array.from({ length: 4 }, (_, i) => `P3_Q${i + 1}`);
     const ALL_QUESTION_IDS = [...PART_1_IDS, ...PART_2_IDS, ...PART_3_IDS];
 
     // Trọng số điểm theo chuẩn GDPT 2018 (Tổng = 10,0 điểm)
-    // Phần I: 16 câu x 0,25 = 4,0 điểm | Phần II: 4 câu x 1,0 = 4,0 điểm | Phần III: 4 câu x 0,5 = 2,0 điểm
+    // Phần I: 16 câu x 0,25 = 4,0 điểm | Phần II: 8 câu x 0,5 = 4,0 điểm | Phần III: 4 câu x 0,5 = 2,0 điểm
     const WEIGHT_P1 = 0.25;
-    const WEIGHT_P2 = 1.0;
+    const WEIGHT_P2 = 0.5;
     const WEIGHT_P3 = 0.5;
 
     // =========================================================================
-    // PHẦN I: 16 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN
-    // =========================================================================
-    const QUIZ_QUESTIONS_RAW = [
-      {
-        id: 'P1_Q1', num: 1,
-        question: 'Internet là mạng:',
-        options: [
-          { text: 'Kết nối hai máy tính với nhau.', isCorrect: false },
-          { text: 'Kết nối các máy tính trong một nước.', isCorrect: false },
-          { text: 'Kết nối nhiều mạng máy tính trên phạm vi toàn cầu.', isCorrect: true },
-          { text: 'Kết nối các máy tính trong một thành phố.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q2', num: 2,
-        question: 'Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi:',
-        options: [
-          { text: 'người quản trị mạng máy tính.', isCorrect: false },
-          { text: 'người quản trị mạng xã hội.', isCorrect: false },
-          { text: 'nhà cung cấp dịch vụ Internet.', isCorrect: true },
-          { text: 'một máy tính khác.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q3', num: 3,
-        question: 'Câu nào đúng trong các câu sau:',
-        options: [
-          { text: 'Chúng ta có thể sử dụng bất kì thông tin nào trên Internet mà không cần xin phép.', isCorrect: false },
-          { text: 'Thông tin trên Internet rất độc hại với học sinh nên cần cấm học sinh sử dụng Internet.', isCorrect: false },
-          { text: 'Internet cung cấp môi trường làm việc trực tuyến, học tập và giải trí từ xa.', isCorrect: true },
-          { text: 'Trên Internet có đầy đủ mọi thứ chúng ta muốn mà không cần phải tìm kiếm ở bên ngoài.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q4', num: 4,
-        question: 'Phát biểu nào sau đây <strong>KHÔNG PHẢI</strong> là lợi ích của việc sử dụng Internet đối với học sinh?',
-        options: [
-          { text: 'Giúp tiết kiệm thời gian và cung cấp nhiều tư liệu làm bài tập dự án.', isCorrect: false },
-          { text: 'Giúp nâng cao kiến thức bằng cách tham gia các khoá học trực tuyến.', isCorrect: false },
-          { text: 'Giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày.', isCorrect: true },
-          { text: 'Giúp mở rộng giao lưu, kết nối và học tập với bạn bè trong và ngoài nước.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q5', num: 5,
-        question: 'Trong trang web, liên kết (hay siêu liên kết) là gì?',
-        options: [
-          { text: 'Là một thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác.', isCorrect: true },
-          { text: 'Là nội dung được thể hiện trên trình duyệt.', isCorrect: false },
-          { text: 'Là địa chỉ của một trang web.', isCorrect: false },
-          { text: 'Là địa chỉ thư điện tử.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q6', num: 6,
-        question: 'World Wide Web là gì?',
-        options: [
-          { text: 'Một trò chơi máy tính.', isCorrect: false },
-          { text: 'Một phần mềm máy tính.', isCorrect: false },
-          { text: 'Một hệ thống các website trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.', isCorrect: true },
-          { text: 'Tên khác của Internet.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q7', num: 7,
-        question: 'Phần mềm giúp người sử dụng truy cập các trang web trên Internet gọi là gì?',
-        options: [
-          { text: 'Trình duyệt web.', isCorrect: true },
-          { text: 'Địa chỉ web.', isCorrect: false },
-          { text: 'Website.', isCorrect: false },
-          { text: 'Công cụ tìm kiếm.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q8', num: 8,
-        question: 'WWW là tên viết tắt của cụm từ tiếng Anh nào dưới đây?',
-        options: [
-          { text: 'World Web Wide.', isCorrect: false },
-          { text: 'Web World Wide.', isCorrect: false },
-          { text: 'Wide World Web.', isCorrect: false },
-          { text: 'World Wide Web.', isCorrect: true },
-        ],
-      },
-      {
-        id: 'P1_Q9', num: 9,
-        question: 'Dữ liệu trong một trang siêu văn bản (Hypertext) có thể ở những dạng nào?',
-        keepLastOption: true,
-        options: [
-          { text: 'Văn bản.', isCorrect: false },
-          { text: 'Hình ảnh.', isCorrect: false },
-          { text: 'Âm thanh, video.', isCorrect: false },
-          { text: 'Cả ba đáp án trên đều đúng.', isCorrect: true },
-        ],
-      },
-      {
-        id: 'P1_Q10', num: 10,
-        question: 'Thuật ngữ nào sau đây <strong>KHÔNG</strong> dùng để chỉ trang web?',
-        options: [
-          { text: 'Website.', isCorrect: false },
-          { text: 'Trang mạng.', isCorrect: false },
-          { text: 'Siêu văn bản.', isCorrect: false },
-          { text: 'Trang hình ảnh.', isCorrect: true },
-        ],
-      },
-      {
-        id: 'P1_Q11', num: 11,
-        question: 'Mỗi website bắt buộc phải có:',
-        options: [
-          { text: 'tên cá nhân hoặc tổ chức sở hữu.', isCorrect: false },
-          { text: 'một địa chỉ truy cập.', isCorrect: true },
-          { text: 'địa chỉ trụ sở của đơn vị sở hữu.', isCorrect: false },
-          { text: 'địa chỉ thư điện tử.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q12', num: 12,
-        question: 'Máy tìm kiếm là gì?',
-        options: [
-          { text: 'Một chương trình bảo vệ máy tính khỏi virus.', isCorrect: false },
-          { text: 'Một chương trình sắp xếp dữ liệu trên máy tính.', isCorrect: false },
-          { text: 'Một thiết bị phát sóng Wi-Fi.', isCorrect: false },
-          { text: 'Một website đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet.', isCorrect: true },
-        ],
-      },
-      {
-        id: 'P1_Q13', num: 13,
-        question: 'Kết quả của việc tìm kiếm bằng máy tìm kiếm là gì?',
-        options: [
-          { text: 'Danh sách tên tác giả các bài viết có chứa từ khóa tìm kiếm.', isCorrect: false },
-          { text: 'Danh sách các liên kết trỏ đến các trang web có chứa từ khóa tìm kiếm.', isCorrect: true },
-          { text: 'Danh sách mật khẩu truy cập của các website.', isCorrect: false },
-          { text: 'Nội dung của một trang web có chứa từ khóa tìm kiếm.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q14', num: 14,
-        question: 'Tên nào sau đây là tên của một máy tìm kiếm thông dụng?',
-        options: [
-          { text: 'Google.', isCorrect: true },
-          { text: 'Word.', isCorrect: false },
-          { text: 'Windows Explorer.', isCorrect: false },
-          { text: 'Excel.', isCorrect: false },
-        ],
-      },
-      {
-        id: 'P1_Q15', num: 15,
-        question: 'Đâu không phải là máy tìm kiếm?',
-        options: [
-          { text: 'www.yahoo.com.', isCorrect: false },
-          { text: 'www.google.com.', isCorrect: false },
-          { text: 'www.bing.com.', isCorrect: false },
-          { text: 'www.windows.com.', isCorrect: true },
-        ],
-      },
-      {
-        id: 'P1_Q16', num: 16,
-        question: 'Cách nhanh nhất để tìm thông tin trên WWW mà không biết địa chỉ là:',
-        options: [
-          { text: 'Hỏi địa chỉ người khác rồi ghi ra giấy, sau đó nhập địa chỉ vào thanh địa chỉ.', isCorrect: false },
-          { text: 'Nhờ người khác tìm hộ.', isCorrect: false },
-          { text: 'Di chuyển lần theo đường liên kết của các trang web.', isCorrect: false },
-          { text: 'Sử dụng máy tìm kiếm để tìm kiếm với từ khóa.', isCorrect: true },
-        ],
-      },
-    ];
-
-    // =========================================================================
-    // PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG – SAI (MỖI CÂU 4 Ý a, b, c, d)
+    // PHẦN II: 8 CÂU TRẮC NGHIỆM ĐÚNG – SAI (MỖI CÂU 4 Ý a, b, c, d)
     // =========================================================================
     const TF_QUESTIONS = {
       P2_Q1: {
@@ -725,56 +562,48 @@
           { id: 'd', label: 'd)', text: 'Tất cả các trình duyệt đều có chức năng chặn quảng cáo.', answer: 'S' },
         ],
       },
-    };
-
-    // =========================================================================
-    // PHẦN III: 4 CÂU TỰ LUẬN + BỘ QUY TẮC CHẤM TỰ ĐỘNG THEO ĐẠI Ý
-    // =========================================================================
-    const ESSAY_QUESTIONS = {
-      P3_Q1: {
-        id: 'P3_Q1', num: 1,
-        question: 'Thế nào là máy tìm kiếm? Hãy nêu một số máy tìm kiếm thông dụng hiện nay.',
-        answerLines: [
-          '• <strong>Khái niệm:</strong> Máy tìm kiếm là một website đặc biệt, giúp người sử dụng tìm kiếm thông tin trên Internet một cách nhanh chóng, hiệu quả thông qua các từ khóa.',
-          '• <strong>Một số máy tìm kiếm thông dụng hiện nay:</strong> www.google.com, www.bing.com, www.yahoo.com, www.coccoc.com.',
-        ],
-        customEvaluator: 'searchEngine',
-      },
-      P3_Q2: {
-        id: 'P3_Q2', num: 2,
-        question: 'a) Hãy nêu vai trò của từ khóa trong việc tìm kiếm thông tin trên Internet.<br/>b) Để tìm kiếm thông tin về lớp vỏ Trái Đất, em nên sử dụng từ khóa như thế nào cho hợp lý để thu hẹp phạm vi tìm kiếm?',
-        answerLines: [
-          '• <strong>a) Vai trò của từ khóa:</strong> Từ khóa tìm kiếm rất quan trọng. Lựa chọn từ khóa phù hợp sẽ giúp tìm kiếm thông tin nhanh và chính xác.',
-          '• <strong>b) Từ khóa thu hẹp phạm vi:</strong> Để thu hẹp phạm vi tìm kiếm khi tìm kiếm thông tin về lớp vỏ Trái Đất, em nên sử dụng từ khóa: <strong>“lớp vỏ Trái Đất”</strong> (đặt trong dấu ngoặc kép).',
-        ],
-        rubric: [
-          { label: 'Nêu được vai trò từ khóa (quan trọng, giúp tìm kiếm nhanh và chính xác)', patterns: ['nhanh', 'chinh xac', 'quan trong', 'hieu qua', 'phu hop', 'dung thong tin'] },
-          { label: 'Nêu được từ khóa hợp lý: “lớp vỏ Trái Đất”', patterns: ['lop vo trai dat'] },
+      P2_Q5: {
+        id: 'P2_Q5', num: 5,
+        context: 'Trong giờ thực hành tại phòng máy, cô giáo hướng dẫn các bạn học sinh làm quen với Mạng thông tin toàn cầu. Cô yêu cầu mỗi học sinh mở trình duyệt và truy cập vào trang chủ của một tờ báo điện tử dành cho thiếu nhi để tìm đọc bài viết về bảo vệ môi trường.',
+        prompt: 'Các phát biểu sau đây đúng hay sai?',
+        items: [
+          { id: 'a', label: 'a)', text: 'World Wide Web là mạng thông tin toàn cầu, liên kết các website trên Internet.', answer: 'Đ' },
+          { id: 'b', label: 'b)', text: 'Google Chrome, Microsoft Edge, Cốc Cốc là các phần mềm soạn thảo văn bản tương tự như Word.', answer: 'S' },
+          { id: 'c', label: 'c)', text: 'Khi di chuyển con trỏ chuột vào dòng chữ tiêu đề bài viết, con trỏ đổi thành hình bàn tay, nghĩa là dòng chữ đó có chứa siêu liên kết.', answer: 'Đ' },
+          { id: 'd', label: 'd)', text: 'Để lần sau có thể mở lại ngay bài viết yêu thích mà không phải mất công tìm kiếm, học sinh có thể sử dụng tính năng đánh dấu trang (Bookmark) của trình duyệt.', answer: 'Đ' },
         ],
       },
-      P3_Q3: {
-        id: 'P3_Q3', num: 3,
-        question: 'Gia đình em có kế hoạch đi du lịch Vịnh Hạ Long vào kì nghỉ sắp tới. Mẹ nhờ em tìm hiểu thông tin cho chuyến du lịch.<br/>Theo em, em sẽ sử dụng máy tìm kiếm để tìm kiếm những thông tin gì và lựa chọn những từ khóa nào để phục vụ chuyến đi hiệu quả?',
-        answerLines: [
-          '• <strong>Các thông tin cần tìm kiếm:</strong> Thời tiết Hạ Long trong những ngày gia đình dự kiến đi du lịch; các địa điểm tham quan, vui chơi nổi tiếng tại Hạ Long; các món ăn đặc sản nổi tiếng ở Hạ Long (có thể thêm nơi lưu trú, phương tiện đi lại...).',
-          '• <strong>Các từ khóa lựa chọn:</strong>',
-          '  – Tìm thời tiết: <em>“thời tiết Hạ Long trong 5 ngày tới”</em>.',
-          '  – Tìm điểm tham quan: <em>“địa điểm du lịch Hạ Long nổi tiếng”</em>.',
-          '  – Tìm ẩm thực: <em>“đặc sản ở Hạ Long”</em>.',
+      P2_Q6: {
+        id: 'P2_Q6', num: 6,
+        context: 'Máy tìm kiếm là một công cụ không thể thiếu trong thời đại số, giúp chúng ta tìm kiếm thông tin trên Internet một cách nhanh chóng và hiệu quả chỉ với vài cú nhấp chuột.',
+        prompt: 'Các phát biểu sau đây đúng hay sai?',
+        items: [
+          { id: 'a', label: 'a)', text: 'Google là máy tìm kiếm phổ biến nhất thế giới.', answer: 'Đ' },
+          { id: 'b', label: 'b)', text: 'Để có kết quả tìm kiếm chính xác, cần nhập từ khóa càng dài càng tốt.', answer: 'S' },
+          { id: 'c', label: 'c)', text: 'Máy tìm kiếm chỉ có thể tìm kiếm được văn bản.', answer: 'S' },
+          { id: 'd', label: 'd)', text: 'Máy tìm kiếm có thể giúp tìm thấy bất kỳ thông tin nào trên Internet.', answer: 'S' },
         ],
-        customEvaluator: 'haLongTrip',
       },
-      P3_Q4: {
-        id: 'P3_Q4', num: 4,
-        question: 'Có điểm gì khác nhau cơ bản giữa cách tổ chức thông tin trong cuốn sách với cách tổ chức thông tin trên Internet?',
-        answerLines: [
-          '• <strong>Trong cuốn sách:</strong> Thông tin được tổ chức <strong>tuần tự</strong> theo chủ đề hoặc chương, bài, phần, nội dung từng phần. Khi người dùng cần tìm kiếm thông tin thì phải theo tuần tự, xem nội dung đó thuộc bài nào, chương mấy, ở trang nào trong sách.',
-          '• <strong>Trên Internet:</strong> Thông tin được tổ chức dưới dạng <strong>siêu văn bản</strong>. Người sử dụng có thể dễ dàng truy cập để xem nội dung các trang web khi máy tính được kết nối với Internet. Các <strong>liên kết</strong> giúp người sử dụng dễ dàng di chuyển đến một trang web cụ thể có liên quan đến nội dung cần quan tâm, <strong>không theo tuần tự</strong>.',
+      P2_Q7: {
+        id: 'P2_Q7', num: 7,
+        context: 'Khi sử dụng công cụ tìm kiếm, việc lựa chọn từ khóa phù hợp đóng vai trò vô cùng quan trọng. Một từ khóa chính xác sẽ giúp chúng ta nhanh chóng tìm thấy thông tin cần thiết.',
+        prompt: 'Các phát biểu sau đây đúng hay sai?',
+        items: [
+          { id: 'a', label: 'a)', text: 'Từ khóa càng dài thì kết quả tìm kiếm càng nhanh chóng và chính xác.', answer: 'S' },
+          { id: 'b', label: 'b)', text: 'Đặt từ khóa trong dấu ngoặc kép (“ ”) để thu hẹp phạm vi tìm kiếm.', answer: 'Đ' },
+          { id: 'c', label: 'c)', text: 'Sử dụng các từ đồng nghĩa có thể giúp mở rộng kết quả tìm kiếm.', answer: 'Đ' },
+          { id: 'd', label: 'd)', text: 'Người dùng chỉ được phép sử dụng duy nhất máy tìm kiếm Google, không có công cụ tìm kiếm nào khác hoạt động được.', answer: 'S' },
         ],
-        rubric: [
-          { label: 'Trong cuốn sách: tổ chức tuần tự theo chương, bài, phần, trang', patterns: ['tuan tu', 'chuong', 'muc luc', 'tung trang', 'theo thu tu'] },
-          { label: 'Trên Internet: tổ chức dạng siêu văn bản (trang web)', patterns: ['sieu van ban', 'trang web', 'website'] },
-          { label: 'Di chuyển qua các liên kết, không theo tuần tự', patterns: ['lien ket', 'khong tuan tu', 'khong theo tuan tu', 'di chuyen den', 'truy cap nhanh'] },
+      },
+      P2_Q8: {
+        id: 'P2_Q8', num: 8,
+        context: 'Bạn Bình được phân công chuẩn bị tư liệu cho buổi sinh hoạt về chủ đề “An toàn giao thông học đường”. Bình mở máy tính kết nối Internet để tìm kiếm khẩu hiệu và hình ảnh minh họa cho bài nói.',
+        prompt: 'Các phát biểu sau đây về quá trình tìm kiếm của Bình đúng hay sai?',
+        items: [
+          { id: 'a', label: 'a)', text: 'Máy tìm kiếm là một công cụ giúp tìm kiếm thông tin trên Internet theo yêu cầu của người sử dụng.', answer: 'Đ' },
+          { id: 'b', label: 'b)', text: 'Bình có thể sử dụng các máy tìm kiếm phổ biến như Google, Bing hoặc Cốc Cốc để tra cứu.', answer: 'Đ' },
+          { id: 'c', label: 'c)', text: 'Trang kết quả tìm kiếm chỉ hiển thị một danh sách duy nhất gồm các con số thống kê mà không có tiêu đề trang hay địa chỉ liên kết.', answer: 'S' },
+          { id: 'd', label: 'd)', text: 'Bình nên đọc tiêu đề và đoạn văn bản trích dẫn ngắn của từng kết quả trước khi bấm vào xem để tiết kiệm thời gian và chọn đúng nội dung cần thiết.', answer: 'Đ' },
         ],
       },
     };
@@ -794,7 +623,7 @@
 
     let shuffledQuizMap = {};
     let quizAnswers = {};
-    let tfAnswers = { P2_Q1: {}, P2_Q2: {}, P2_Q3: {}, P2_Q4: {} };
+    let tfAnswers = { P2_Q1: {}, P2_Q2: {}, P2_Q3: {}, P2_Q4: {}, P2_Q5: {}, P2_Q6: {}, P2_Q7: {}, P2_Q8: {} };
     let essayAnswers = { P3_Q1: '', P3_Q2: '', P3_Q3: '', P3_Q4: '' };
     let essayResults = {}; // { [id]: { ratio, status, comment } }
 
@@ -1145,7 +974,7 @@
     function startFreshAttempt() {
       isSubmitted = false;
       quizAnswers = {};
-      tfAnswers = { P2_Q1: {}, P2_Q2: {}, P2_Q3: {}, P2_Q4: {} };
+      tfAnswers = { P2_Q1: {}, P2_Q2: {}, P2_Q3: {}, P2_Q4: {}, P2_Q5: {}, P2_Q6: {}, P2_Q7: {}, P2_Q8: {} };
       essayAnswers = { P3_Q1: '', P3_Q2: '', P3_Q3: '', P3_Q4: '' };
       essayResults = {};
 
@@ -1324,7 +1153,7 @@
       html += `
         <div class="flex items-center gap-3 pt-5">
           <div class="px-4 py-1.5 rounded-2xl bg-teal-600 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-sm">
-            PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI (4 câu – 4,0 điểm)
+            PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI (8 câu – 4,0 điểm)
           </div>
           <div class="h-px bg-slate-200 flex-1"></div>
         </div>
@@ -1473,7 +1302,7 @@
           : `<span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500 shrink-0">Đã chọn ${answeredCount}/4 ý</span>`;
 
       if (isSubmitted) {
-        const earned = (correctCount * 0.25).toFixed(2).replace('.', ',');
+        const earned = (correctCount * (WEIGHT_P2 / 4)).toFixed(3).replace(/\.?0+$/, '').replace('.', ',');
         badgeHtml =
           correctCount === q.items.length
             ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 shrink-0">Đúng 4/4 (+${earned}đ) ✓</span>`
